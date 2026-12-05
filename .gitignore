@@ -1,0 +1,8 @@
+data/raw/
+data/store/
+data/reference/*.gpkg
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
