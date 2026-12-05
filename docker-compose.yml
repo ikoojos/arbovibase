@@ -1,0 +1,21 @@
+# docker compose up api dashboard           -> API on :8000, dashboard on :8501
+# docker compose run --rm pipeline weekly   -> ingest new SINAN files and produce this week's forecasts
+services:
+  api:
+    build: .
+    command: uvicorn arbovibase.api.main:app --host 0.0.0.0 --port 8000
+    volumes: [./data:/app/data, ./models:/app/models]
+    ports: ["8000:8000"]
+  dashboard:
+    build: .
+    command: streamlit run src/arbovibase/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    environment: [ARBOVIBASE_API_URL=http://api:8000]
+    volumes: [./data:/app/data]
+    ports: ["8501:8501"]
+    depends_on: [api]
+  pipeline:
+    build: .
+    entrypoint: ["arbovibase"]
+    command: ["weekly"]
+    volumes: [./data:/app/data, ./models:/app/models]
+    profiles: [jobs]

@@ -1,0 +1,26 @@
+[project]
+name = "arbovibase"
+version = "0.1.0"
+description = "ArboviBase: AI-based surveillance and decision support for dengue, chikungunya and Zika in Brazil"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "pyarrow", "pydantic>=2", "pyyaml", "scikit-learn", "lightgbm", "scipy",
+  "fastapi", "uvicorn", "streamlit", "plotly", "requests", "joblib",
+]
+
+[project.optional-dependencies]
+automl = ["autogluon.tabular[lightgbm,catboost,xgboost]", "flaml[automl]", "torch"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+arbovibase = "arbovibase.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

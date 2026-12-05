@@ -1,0 +1,11 @@
+# ArboviBase settings. Relative paths are relative to the repository root.
+# Any key can be overridden with an environment variable ARBOVIBASE_<KEY>, e.g. ARBOVIBASE_RAW_DIR.
+raw_dir: data/raw            # SINAN raw files, e.g. data/raw/dengue/DENGBR24.parquet (not committed)
+store_dir: data/store        # aggregated weekly counts only (no personal data)
+model_dir: models
+reference_dir: data/reference
+diseases: [dengue]
+alert_min_cases: 10
+alert_quantile: 0.9
+alert_years: 3
+api_url: http://localhost:8000
